@@ -30,10 +30,16 @@ EXCLUDE_DIRS = {
 }
 EXCLUDE_FILE_NAMES = {
     ".DS_Store",
+    ".env",
+}
+EXCLUDE_FILE_PREFIXES = {
+    ".env.",
 }
 EXCLUDE_SUFFIXES = {
     ".pyc",
     ".pyo",
+    ".pem",
+    ".key",
 }
 
 
@@ -42,6 +48,8 @@ def should_exclude(path: Path) -> bool:
     if any(part in EXCLUDE_DIRS for part in rel.parts):
         return True
     if path.name in EXCLUDE_FILE_NAMES:
+        return True
+    if any(path.name.startswith(prefix) for prefix in EXCLUDE_FILE_PREFIXES):
         return True
     if path.suffix in EXCLUDE_SUFFIXES:
         return True

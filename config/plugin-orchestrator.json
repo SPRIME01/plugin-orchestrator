@@ -1,0 +1,64 @@
+{
+  "mode": "execute",
+  "writeFiles": true,
+  "runShell": true,
+  "requireApproval": true,
+  "defaultInstall": "ask",
+  "allowHooks": false,
+  "allowMcp": true,
+  "mcpPackaging": "rust-binary",
+  "distribution": "local",
+  "docsMode": "batch",
+  "readerTesting": false,
+  "safeModeConfigPath": "config/plugin-orchestrator.json",
+  "gates": {
+    "requireSpecApproval": true,
+    "requireBuildPlanApproval": true,
+    "requireDestructiveApproval": true
+  },
+  "qualityGates": {
+    "enableSkillJudge": true,
+    "skillJudgeMinTotal": 100,
+    "skillJudgeMinD4": 14,
+    "maxSkillJudgeFixLoops": 3,
+    "enableDocsLint": true,
+    "enableClearWritingPass": true,
+    "maxDocsReviseLoops": 2,
+    "enableAgentValidation": true
+  },
+  "updateMode": {
+    "enable": true,
+    "diffFirst": true,
+    "maxRewritePercent": 30
+  },
+  "release": {
+    "enable": true,
+    "generateGithubWorkflows": true,
+    "rustTargets": [
+      "aarch64-apple-darwin",
+      "x86_64-apple-darwin",
+      "x86_64-unknown-linux-gnu",
+      "x86_64-pc-windows-msvc"
+    ],
+    "artifactNaming": "{server}-{target}"
+  },
+  "logging": {
+    "enable": true,
+    "logDir": "logs",
+    "logLevel": "info",
+    "redactSecrets": true
+  },
+  "security": {
+    "defaultAllowHooks": false,
+    "defaultAllowShell": true,
+    "blocklistedShellPatterns": [
+      "rm -rf",
+      "mkfs",
+      "dd ",
+      "shutdown",
+      "reboot",
+      ":(){:|:&};:"
+    ],
+    "requireExplicitForNetworkMcp": true
+  }
+}
